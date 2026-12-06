@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
+    // reorient the Admin to the dashboard page after login
     public function dashboard () {
         return view('admin.dashboard');
     } 
