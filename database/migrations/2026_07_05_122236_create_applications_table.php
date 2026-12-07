@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('cover_letter')->nullable();
             $table->enum('status', ['pending', 'reviewing', 'accepted', 'rejected'])->default('pending');
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('job_id')->constrained('job_listings')->cascadeOnDelete();
+            $table->foreignId('job_listing_id')->constrained('job_listings')->cascadeOnDelete();
             $table->timestamps();
         });
     }

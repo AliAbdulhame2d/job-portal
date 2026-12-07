@@ -21,7 +21,7 @@ class ApplicationFactory extends Factory
             'cover_letter' => fake()->paragraphs(2, true),
             'status' => fake()->randomElement(['pending', 'reviewing', 'accepted', 'rejected']),
             'user_id' => null,
-            'job_id' => null,
+            'job_listing_id' => null,
         ];
     }
 }

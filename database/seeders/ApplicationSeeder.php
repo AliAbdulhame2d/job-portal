@@ -21,7 +21,7 @@ class ApplicationSeeder extends Seeder
         foreach ($applicants as $applicant) {
             Application::factory()->create([
                 'user_id' => $applicant->id,
-                'job_id' => $jobs->random()->id,
+                'job_listing_id' => $jobs->random()->id,
             ]);
         }
     }

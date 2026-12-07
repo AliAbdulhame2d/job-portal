@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\JobListing;
 
 class JobListingController extends Controller
 {
@@ -12,7 +13,12 @@ class JobListingController extends Controller
      */
     public function index()
     {
-        //
+        $jobListings = JobListing::with('company')
+            ->withCount('applications')
+            ->latest()
+            ->get();
+
+        return view('admin.jobListing.index', compact('jobListings'));
     }
 
     /**
