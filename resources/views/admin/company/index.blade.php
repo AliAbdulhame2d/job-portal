@@ -31,7 +31,7 @@
                 <x-admin.table.td>{{$company->email}}</x-admin.table.td>
                 <x-admin.table.td>{{$company->website}}</x-admin.table.td>
                 <x-admin.table.td>{{$company->user->name}}</x-admin.table.td>
-                <x-admin.table.td>{{$company->description}}</x-admin.table.td>
+                <x-admin.table.td><div class="max-h-24 md:min-w-[350px] overflow-y-auto whitespace-normal break-words">{{$company->description}}</div></x-admin.table.td>
 
                 <x-admin.table.td>
                     <x-admin.link :href="route('admin.companies.edit',$company)" variant="warning" class="px-6">Edit</x-admin.link>

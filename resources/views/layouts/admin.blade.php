@@ -43,7 +43,7 @@
             <aside :class="open ? 'translate-x-0' : '-translate-x-full'" class="bg-gray-100 fixed top-17 left-0 h-full w-64 pt-10 p-4 border-r border-r-gray-300 overflow-y-auto transform transition-transform duration-300 md:translate-x-0 md:static">
                 <ul class="text-left">
                     <li class="hover:text-white mb-1 p-1 px-4 rounded-md transition duration-200 {{request()->routeIs('admin.dashboard')? 'bg-gray-500 text-white' : 'hover:bg-sky-500'}}"><a href="{{route('admin.dashboard')}}">Home</a></li>
-                    <li class="hover:text-white mb-1 p-1 px-4 rounded-md transition duration-200 {{request()->routeIs('admin.jobListings.*')? 'bg-gray-500 text-white' : 'hover:bg-sky-500'}}"><a href="{{route('admin.joblistings.index')}}">JobListings</a></li>
+                    <li class="hover:text-white mb-1 p-1 px-4 rounded-md transition duration-200 {{request()->routeIs('admin.joblistings.*')? 'bg-gray-500 text-white' : 'hover:bg-sky-500'}}"><a href="{{route('admin.joblistings.index')}}">Job Listings</a></li>
                     <li class="hover:text-white mb-1 p-1 px-4 rounded-md transition duration-200 {{request()->routeIs('admin.companies.*')? 'bg-gray-500 text-white' : 'hover:bg-sky-500'}}"><a href="{{route('admin.companies.index')}}">Companies</a></li>
                     <li class="hover:text-white mb-1 p-1 px-4 rounded-md transition duration-200 {{request()->routeIs('admin.applications.*')? 'bg-gray-500 text-white' : 'hover:bg-sky-500'}}"><a href="{{route('admin.applications.index')}}">Applications</a></li>
                    

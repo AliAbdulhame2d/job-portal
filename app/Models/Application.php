@@ -17,7 +17,7 @@ class Application extends Model
         return $this->belongsTo(User::Class);
     }
 
-    public function joblisting() {
+    public function jobListing() {
         return $this->belongsTo(JobListing::Class);
     }
 

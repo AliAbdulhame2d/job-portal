@@ -18,7 +18,7 @@
                 <x-admin.table.th>Company</x-admin.table.th>
                 <x-admin.table.th>Type</x-admin.table.th>
                 <x-admin.table.th>Salary</x-admin.table.th>
-                <x-admin.table.th>Status</x-admin.table.th>
+                <x-admin.table.th>Is Active ?</x-admin.table.th>
                 <x-admin.table.th>Applications</x-admin.table.th>
                 <x-admin.table.th>Actions</x-admin.table.th>
             </x-admin.table.tr>
