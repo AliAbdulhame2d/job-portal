@@ -13,6 +13,19 @@
             </x-admin.form.field>
 
             <x-admin.form.field>
+                <x-admin.form.lable for="user_id">Owner</x-admin.form.lable>
+                <x-admin.form.select name="user_id" id="user_id">
+                    <option value="">Select a user</option>
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
+                    @endforeach
+                </x-admin.form.select>
+                <x-admin.form.error name="user_id"></x-admin.form.error>
+            </x-admin.form.field>
+
+            <x-admin.form.field>
                 <x-admin.form.lable for="location">Location</x-admin.form.lable>
                 <x-admin.form.input name="location" id="location" type="text" :value="(old('location'))"></x-admin.form.input>
                 <x-admin.form.error name="location"></x-admin.form.error>

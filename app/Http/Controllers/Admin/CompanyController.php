@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Company;
+use App\Models\User;
 
 class CompanyController extends Controller
 {
@@ -22,7 +23,8 @@ class CompanyController extends Controller
      */
     public function create()
     {
-        return view('admin.company.create');
+        $users = User::all();
+        return view('admin.company.create', compact('users'));
     }
 
     /**
