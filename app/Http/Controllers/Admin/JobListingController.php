@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\JobListing;
+use App\Models\Company;
 
 class JobListingController extends Controller
 {
@@ -26,7 +27,8 @@ class JobListingController extends Controller
      */
     public function create()
     {
-        //
+        $companies = Company::all();
+        return view('admin.jobListing.create', compact('companies'));
     }
 
     /**
