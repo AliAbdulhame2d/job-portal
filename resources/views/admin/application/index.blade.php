@@ -9,6 +9,8 @@
             <x-admin.table.thead>
                 <x-admin.table.tr>
                     <x-admin.table.th>Application ID</x-admin.table.th>
+                    <x-admin.table.th>User</x-admin.table.th>
+                    <x-admin.table.th>Job Listing</x-admin.table.th>
                     <x-admin.table.th>CV</x-admin.table.th>
                     <x-admin.table.th>Cover letter</x-admin.table.th>
                     <x-admin.table.th>Status</x-admin.table.th>
@@ -20,9 +22,12 @@
                 @foreach($applications as $application)
                 <x-admin.table.tr>
                     <x-admin.table.td>{{$application->id}}</x-admin.table.td>
+                    <x-admin.table.td>{{$application->user->name}}</x-admin.table.td>
+                    <x-admin.table.td>{{$application->jobListing->title}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->cv}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->cover_letter}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->status}}</x-admin.table.td>
+                    
                     <x-admin.table.td>
                         <x-admin.link :href="route('admin.applications.edit', $application)" variant="warning" class="px-6">Edit</x-admin.link>
                        <form method="POST" action="{{route('admin.applications.destroy', $application)}}" class="inline-block mt-1">
