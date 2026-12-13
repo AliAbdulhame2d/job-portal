@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Application;
+use App\Models\JobListing;
+use App\Models\User;
 
 class ApplicationController extends Controller
 {
@@ -13,7 +15,10 @@ class ApplicationController extends Controller
      */
     public function index()
     {
-        $applications = Application::all();
+        $applications = Application::with('jobListing')
+            ->with('user')
+            ->latest()
+            ->get();
         return view('admin.application.index', compact('applications'));
     }
 
@@ -22,7 +27,9 @@ class ApplicationController extends Controller
      */
     public function create()
     {
-        //
+        $users = User::all();
+        $jobListings = JobListing::all();
+        return view('admin.application.create', compact('users', 'jobListings'));
     }
 
     /**
