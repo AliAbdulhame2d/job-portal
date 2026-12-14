@@ -65,6 +65,25 @@ Current features include:
 
 ![Admin Dashboard](screenshots/admin_dashboard_mobile.png)
 
+
+###
+
+### Applications page
+
+![Admin Dashboard](screenshots/applications.png)
+
+###
+
+### Create new Job Listing
+
+![Admin Dashboard](screenshots/create_joblisting.png)
+
+###
+
+### HTML elements as componnents
+
+![VSC GUI](screenshots/html_componnents.png)
+
 ## Tech Stack
 
 * PHP 8.2
