@@ -80,9 +80,9 @@ Current features include:
 
 ###
 
-### HTML elements as componnents
+### HTML elements as components
 
-![VSC GUI](screenshots/html_componnents.png)
+![VSC GUI](screenshots/html_components.png)
 
 ## Tech Stack
 
