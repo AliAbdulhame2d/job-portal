@@ -2,9 +2,12 @@
     <x-slot name="header">
         {{__('Create Application')}} 
      </x-slot>
+ 
+        {{$errors}} 
+
 
      <x-admin.form.card>
-        <form action="{{route('admin.applications.store')}}" method="POST">
+        <form action="{{route('admin.applications.store')}}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <x-admin.form.field>
@@ -22,7 +25,7 @@
 
             <x-admin.form.field>
                 <x-admin.form.lable for="cv">CV</x-admin.form.lable>
-                <x-admin.form.input name="cv" id="cv" type="text"  :value="(old('cv'))" value="cv.pdf" disabled></x-admin.form.input>
+                <input name="cv" id="cv" type="file" :value="(old('cv'))">
                 <x-admin.form.error name="cv"></x-admin.form.error>
             </x-admin.form.field>
 

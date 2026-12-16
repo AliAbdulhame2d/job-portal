@@ -11,7 +11,7 @@ class Application extends Model
 {
     use HasFactory;
     
-    protected $fillable = ['cv', 'cover_letter', 'status', 'user_id', 'job_id'];
+    protected $fillable = ['cv', 'cover_letter', 'status', 'user_id', 'job_listing_id'];
 
     public function user() {
         return $this->belongsTo(User::Class);
