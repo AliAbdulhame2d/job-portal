@@ -25,7 +25,7 @@
                     <x-admin.table.td>{{$application->user->name}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->jobListing->title}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->cv}}</x-admin.table.td>
-                    <x-admin.table.td>{{$application->cover_letter}}</x-admin.table.td>
+                    <x-admin.table.td class="max-h-24 md:min-w-[350px] overflow-y-auto whitespace-normal break-words">{{$application->cover_letter}}</x-admin.table.td>
                     <x-admin.table.td>{{$application->status}}</x-admin.table.td>
                     
                     <x-admin.table.td>

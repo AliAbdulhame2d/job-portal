@@ -3,9 +3,6 @@
         {{__('Create Application')}} 
      </x-slot>
  
-        {{$errors}} 
-
-
      <x-admin.form.card>
         <form action="{{route('admin.applications.store')}}" method="POST" enctype="multipart/form-data">
             @csrf

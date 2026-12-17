@@ -24,9 +24,9 @@ class UpdateApplicationRequest extends FormRequest
         return [
             'cv' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
             'cover_letter' => 'nullable|string',
-            'status' => 'required|in:pending,reviewing,accepted,rejected',
-            'user_id' => 'required|exists:users,id',
-            'job_listing_id' => 'required|exists:job_listings,id',
+            'status' => 'sometimes|in:pending,reviewing,accepted,rejected',
+            'user_id' => 'sometimes|exists:users,id',
+            'job_listing_id' => 'sometimes|exists:job_listings,id',
         ];
     }
 }
