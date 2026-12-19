@@ -25,7 +25,7 @@ class UpdateCompanyRequest extends FormRequest
              'name'=>'sometimes|string|max:255',
             'location'=>'nullable|string|max:255',
             'phone'=>'nullable|string|max:20',
-            'email'=>'sometimes|email|unique:companies,email',
+            'email'=>'sometimes|email',
             'description'=>'nullable|string',
             'website'=>'nullable|url|max:255',
             'user_id'=>'sometimes|exists:users,id'
