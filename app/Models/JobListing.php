@@ -11,7 +11,7 @@ class JobListing extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'salary', 'type', 'is_active', 'company_id',];
+    protected $fillable = ['title', 'description', 'salary', 'type', 'is_active', 'company_id'];
 
     public function company() {
         return $this->belongsTo(Company::Class);

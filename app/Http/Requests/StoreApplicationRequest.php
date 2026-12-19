@@ -24,7 +24,7 @@ class StoreApplicationRequest extends FormRequest
         return [
            'cv' => 'required|file|mimes:pdf,doc,docx|max:2048',
             'cover_letter' => 'nullable|string',
-            'status' => 'sometimes|in:pending,reviewing,accepted,rejected',
+            'status' => 'required|in:pending,reviewing,accepted,rejected',
             'user_id' => 'required|exists:users,id',
             'job_listing_id' => 'required|exists:job_listings,id',
         ];
