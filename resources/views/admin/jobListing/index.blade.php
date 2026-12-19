@@ -25,25 +25,25 @@
         </x-admin.table.thead>
 
         <x-admin.table.tbody>
-            @forelse ($jobListings as $jobListing)
+            @foreach ($joblistings as $joblisting)
                 <x-admin.table.tr>
-                    <x-admin.table.td>{{ $jobListing->title }}</x-admin.table.td>
+                    <x-admin.table.td>{{ $joblisting->title }}</x-admin.table.td>
                     <x-admin.table.td>
-                        {{ $jobListing->company?->name ?? 'No company' }}
+                        {{ $joblisting->company?->name ?? 'No company' }}
                     </x-admin.table.td>
-                    <x-admin.table.td>{{ $jobListing->type }}</x-admin.table.td>
+                    <x-admin.table.td>{{ $joblisting->type }}</x-admin.table.td>
                     <x-admin.table.td>
-                        {{ number_format($jobListing->salary, 2) }}
-                    </x-admin.table.td>
-                    <x-admin.table.td>
-                        {{ $jobListing->is_active ? 'Active' : 'Inactive' }}
+                        {{ number_format($joblisting->salary, 2) }}
                     </x-admin.table.td>
                     <x-admin.table.td>
-                     {{ $jobListing->applications_count }}
+                        {{ $joblisting->is_active ? 'Active' : 'Inactive' }}
+                    </x-admin.table.td>
+                    <x-admin.table.td>
+                     {{ $joblisting->applications_count }}
                     </x-admin.table.td>
                     <x-admin.table.td>
                         <x-admin.link
-                            :href="route('admin.joblistings.edit', $jobListing)"
+                            :href="route('admin.joblistings.edit', $joblisting)"
                             variant="warning"
                             class="px-6"
                         >
@@ -52,7 +52,7 @@
 
                         <form
                             method="POST"
-                            action="{{ route('admin.joblistings.destroy', $jobListing) }}"
+                            action="{{ route('admin.joblistings.destroy', $joblisting) }}"
                             class="inline-block mt-1"
                         >
                             @csrf
@@ -67,13 +67,7 @@
                         </form>
                     </x-admin.table.td>
                 </x-admin.table.tr>
-            @empty
-                <x-admin.table.tr>
-                    <x-admin.table.td colspan="7">
-                        No job listings found.
-                    </x-admin.table.td>
-                </x-admin.table.tr>
-            @endforelse
+            @endforeach
         </x-admin.table.tbody>
     </x-admin.table.table>
 </x-admin-layout>

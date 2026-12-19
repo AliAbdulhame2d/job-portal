@@ -30,10 +30,24 @@
                 <x-admin.form.lable for="job_listing_id">Job Listing</x-admin.form.lable>
                 <x-admin.form.select name="job_listing_id" id="job_listing_id">
                     <option value="">Select Job Listing</option>
-                    @foreach ($jobListings as $jobListing)
-                        <option value="{{ $jobListing->id }}" {{ old('job_listing_id') == $jobListing->id ? 'selected' : '' }}>
-                            {{ $jobListing->title }}
+                    @foreach ($joblistings as $joblisting)
+                        <option value="{{ $joblisting->id }}" {{ old('job_listing_id') == $joblisting->id ? 'selected' : '' }}>
+                            {{ $joblisting->title }}
                         </option>
+                    @endforeach
+                </x-admin.form.select>
+                <x-admin.form.error name="job_listing_id"></x-admin.form.error>
+            </x-admin.form.field>
+
+
+            <x-admin.form.field>
+                <x-admin.form.lable for="status">Status</x-admin.form.lable>
+                <x-admin.form.select name="status" id="status">
+                    <option value="">Select Status</option>
+                    @foreach(['pending', 'reviewing', 'accepted', 'rejected'] as $status))
+                    <option value='{{$status}}' {{ old('status') == $status ? 'selected' : '' }}>
+                        {{ ucfirst($status) }}
+                    </option>
                     @endforeach
                 </x-admin.form.select>
                 <x-admin.form.error name="job_listing_id"></x-admin.form.error>

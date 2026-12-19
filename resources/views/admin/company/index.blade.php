@@ -39,7 +39,7 @@
                     <form method="POST" action="{{route('admin.companies.destroy',$company)}}" class="inline-block mt-1">
                         @csrf
                         @method('DELETE')
-                        <x-admin.button variant="danger" type="submit">
+                        <x-admin.button variant="danger" type="submit" onclick="return confirm('Are you sure you want to delete this company?')">
                             Delete
                         </x-admin.button>
                     </form>

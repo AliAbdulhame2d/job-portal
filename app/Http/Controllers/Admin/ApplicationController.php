@@ -30,8 +30,8 @@ class ApplicationController extends Controller
     public function create()
     {
         $users = User::all();
-        $jobListings = JobListing::all();
-        return view('admin.application.create', compact('users', 'jobListings'));
+        $joblistings = JobListing::all();
+        return view('admin.application.create', compact('users', 'joblistings'));   
     }
 
     /**
@@ -65,8 +65,8 @@ class ApplicationController extends Controller
     public function edit(Application $application)
     {
         $users = User::all();
-        $jobListings = JobListing::all();
-        return view('admin.application.edit', compact('application', 'users', 'jobListings'));
+        $joblistings = JobListing::all();
+        return view('admin.application.edit', compact('application', 'users', 'joblistings'));
     }
 
     /**

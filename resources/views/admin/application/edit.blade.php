@@ -3,7 +3,6 @@
         {{__('Edit Application')}} 
      </x-slot>
 
-     {{$errors}}
      <x-admin.form.card>
      <form method="POST" action="{{route('admin.applications.update',$application)}}" enctype="multipart/form-data">
         @csrf
@@ -14,7 +13,7 @@
             <x-admin.form.select name="user_id" id="user_id">
                 <option value="">Select User</option>
                 @foreach($users as $user)
-                    <option value="{{ $user->id }}" {{ $application->user_id == $user->id ? 'selected' : '' }}>
+                    <option value="{{ $user->id }}" @selected(old('user_id', $application->user_id) == $user->id)>
                         {{ $user->name }}
                     </option>
                 @endforeach
@@ -31,17 +30,29 @@
             <x-admin.form.lable for="job_listing_id">Job Listing</x-admin.form.label>
             <x-admin.form.select name="job_listing_id" id="job_listing_id">
                 <option value="">Select Job Listing</option>
-                @foreach($jobListings as $jobListing)
-                    <option value="{{ $jobListing->id }}" {{ $application->job_listing_id == $jobListing->id ? 'selected' : '' }}>
-                        {{ $jobListing->title }}
+                @foreach($joblistings as $joblisting)
+                    <option value="{{ $joblisting->id }}" @selected(old('job_listing_id', $application->job_listing_id) == $joblisting->id)>
+                        {{ $joblisting->title }}
                     </option>
                 @endforeach
             </x-admin.form.select>
             <x-admin.form.error name="job_listing_id"></x-admin.form.error>
         </x-admin.form.field>
         <x-admin.form.field>
+            <x-admin.form.lable for="status">Status</x-admin.form.label>
+            <x-admin.form.select name="status" id="status">
+                <option value="">Select Status</option>
+                @foreach(['pending', 'reviewing', 'accepted', 'rejected'] as $status)
+                    <option value="{{ $status }}" @selected(old('status', $application->status) == $status)>
+                        {{ ucfirst($status) }}
+                    </option>
+                @endforeach
+            </x-admin.form.select>
+            <x-admin.form.error name="status"></x-admin.form.error>
+        </x-admin.form.field>
+        <x-admin.form.field>
             <x-admin.form.lable for="cover_letter">Cover Letter</x-admin.form.label>
-            <x-admin.form.textarea name="cover_letter" id="cover_letter">{{$application->cover_letter}}</x-admin.form.textarea>
+            <x-admin.form.textarea name="cover_letter" id="cover_letter">{{ old('cover_letter', $application->cover_letter) }}</x-admin.form.textarea>
             <x-admin.form.error name="cover_letter"></x-admin.form.error>
         </x-admin.form.field>
         <x-admin.button type="submit" variant="primary">

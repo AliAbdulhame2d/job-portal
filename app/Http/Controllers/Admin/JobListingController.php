@@ -14,17 +14,15 @@ class JobListingController extends Controller
      */
     public function index()
     {
-        $jobListings = JobListing::with('company')
+        $joblistings = JobListing::with('company')
             ->withCount('applications')
             ->latest()
             ->get();
 
-        return view('admin.jobListing.index', compact('jobListings'));
+        return view('admin.jobListing.index', compact('joblistings'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+  
     public function create()
     {
         $companies = Company::all();
@@ -50,15 +48,16 @@ class JobListingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(JobListing $joblisting)
     {
-        //
+        $companies = Company::all();
+        return view('admin.jobListing.edit', compact('joblisting', 'companies'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, JobListing $joblisting)
     {
         //
     }
@@ -66,8 +65,8 @@ class JobListingController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(JobListing $joblisting)
     {
-        //
+               dd($joblisting->id);
     }
 }
