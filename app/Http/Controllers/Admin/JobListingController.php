@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\JobListing;
 use App\Models\Company;
+use App\Http\Requests\StoreJobListingRequest;
+use App\Http\Requests\UpdateJobListingRequest;
 
 class JobListingController extends Controller
 {
@@ -32,9 +34,11 @@ class JobListingController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreJobListingRequest $request)
     {
-        //
+        $validated = $request->validated();
+        JobListing::create($validated);
+        return redirect()->route('admin.joblistings.index')->with('success', 'Job listing created successfully.');
     }
 
     /**
@@ -57,9 +61,11 @@ class JobListingController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, JobListing $joblisting)
+    public function update(UpdateJobListingRequest $request, JobListing $joblisting)
     {
-        //
+        $validated = $request->validated();
+        $joblisting->update($validated);
+        return redirect()->route('admin.joblistings.index')->with('success', 'Job listing updated successfully.');
     }
 
     /**
@@ -67,6 +73,7 @@ class JobListingController extends Controller
      */
     public function destroy(JobListing $joblisting)
     {
-               dd($joblisting->id);
+        $joblisting->delete();
+        return redirect()->route('admin.joblistings.index')->with('success', 'Job listing deleted successfully.');  
     }
 }
