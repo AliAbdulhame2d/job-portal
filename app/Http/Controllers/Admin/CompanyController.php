@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Company;
 use App\Models\User;
+use App\Http\Requests\StoreCompanyRequest;
+use App\Http\Requests\UpdateCompanyRequest;
 
 class CompanyController extends Controller
 {
@@ -30,9 +32,11 @@ class CompanyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreCompanyRequest $request)
     {
-        //
+        $validated = $request->validated();
+        Company::create($validated);
+        return redirect()->route('admin.companies.index')->with('success', 'Company created successfully.');
     }
 
     /**
@@ -55,16 +59,19 @@ class CompanyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateCompanyRequest $request, Company $company)
     {
-        //
+        $validated = $request->validated();
+        $company->update($validated);
+        return redirect()->route('admin.companies.index')->with('success', 'Company updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Company $company)
     {
-        //
+        $company->delete();
+        return redirect()->route('admin.companies.index')->with('success', 'Company deleted successfully.');
     }
 }
